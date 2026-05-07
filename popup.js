@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function() {
-  var refreshBtn = document.getElementById("refreshBtn");
   var imageCountEl = document.getElementById("imageCount");
   var videoCountEl = document.getElementById("videoCount");
   var versionTextEl = document.getElementById("versionText");
@@ -21,11 +20,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  if (refreshBtn) {
-    refreshBtn.addEventListener("click", function() {
-      loadStats();
-    });
-  }
-
   loadStats();
+  setInterval(loadStats, 1000);
 });

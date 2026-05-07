@@ -287,14 +287,12 @@ async function updateFloatPanel() {
           <div style="font-size: 11px; color: #6b7280;">已捕获视频</div>
         </div>
       </div>
-      <button id="float-refresh-btn" style="width: 100%; padding: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; cursor: pointer; margin-bottom: 8px;">刷新统计</button>
       <div style="text-align: center; font-size: 11px; color: #9ca3af;">版本 ${version}</div>
     </div>
   `;
 
   const minimizeBtn = floatPanel.querySelector("#float-minimize-btn");
   const closeBtn = floatPanel.querySelector("#float-close-btn");
-  const refreshBtn = floatPanel.querySelector("#float-refresh-btn");
 
   if (minimizeBtn) {
     minimizeBtn.addEventListener("click", () => {
@@ -312,17 +310,6 @@ async function updateFloatPanel() {
   if (closeBtn) {
     closeBtn.addEventListener("click", () => {
       floatPanel.style.display = "none";
-    });
-  }
-
-  if (refreshBtn) {
-    refreshBtn.addEventListener("click", () => {
-      updateFloatPanel();
-      chrome.runtime.sendMessage({ type: "GET_IMAGE_LIST" }, (res) => {
-        if (res?.success && res?.data) {
-          res.data.forEach(registerImageData);
-        }
-      });
     });
   }
 
